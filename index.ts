@@ -89,6 +89,18 @@ async function main() {
     "internal_transactions.json",
     JSON.stringify(internalTxs, null, 2),
   );
+
+  console.log(
+    `Blocks ${query.fromBlock}-${result.nextBlock}: ${internalTxs.length} internal calls ` +
+      `(${revertedTxs.size} reverted txs). Wrote internal_transactions.json and raw.json.`,
+  );
+  // One get() returns one page. Warn if the range did not fit in it.
+  if (query.toBlock !== undefined && result.nextBlock < query.toBlock) {
+    console.warn(
+      `Partial result: stopped at block ${result.nextBlock} of ${query.toBlock}. ` +
+        `Query again from ${result.nextBlock} for the rest.`,
+    );
+  }
 }
 
 main().catch(console.error);

@@ -1,5 +1,5 @@
 {
-  "name": "beefy-traces",
+  "name": "trace-hs-examples",
   "module": "index.ts",
   "type": "module",
   "private": true,
@@ -10,6 +10,6 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@envio-dev/hypersync-client": "^1.1.0"
+    "@envio-dev/hypersync-client": "^1.5.0"
   }
 }
