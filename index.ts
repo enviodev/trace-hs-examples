@@ -91,8 +91,8 @@ async function main() {
   );
 
   console.log(
-    `Blocks ${query.fromBlock}-${result.nextBlock}: ${internalTxs.length} internal calls ` +
-      `(${revertedTxs.size} reverted txs). Wrote internal_transactions.json and raw.json.`,
+    `Blocks ${query.fromBlock}-${result.nextBlock - 1}: ${internalTxs.length} calls into the contract. ` +
+      `Wrote internal_transactions.json and raw.json.`,
   );
   // One get() returns one page. Warn if the range did not fit in it.
   if (query.toBlock !== undefined && result.nextBlock < query.toBlock) {
@@ -103,4 +103,7 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
